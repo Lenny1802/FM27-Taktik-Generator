@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FM27 Taktik-Generator</title>
+<title>FM27-Mobile Taktik-Generator</title>
 <meta name="claude:search" content="Taktik-Generator für Football Manager 27 Mobile. Formation und Teamsituation wählen, dann passende Taktik mit Mentalität, Pressing, Spielerrollen pro Position und Anweisungen erhalten. Deutsch und Englisch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -71,18 +71,22 @@ ul{padding:0;margin:0;list-style:none}
 .langbar{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 .langbar button{font:600 14px 'IBM Plex Sans',sans-serif;padding:6px 12px;min-height:36px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
 .langbar button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.variants{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.variants button{font:600 14px 'IBM Plex Sans',sans-serif;padding:8px 14px;min-height:40px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
+.variants button[aria-pressed="true"]{background:var(--chalk);color:#fff;border-color:var(--chalk)}
 footer{margin-top:28px;font-size:13px;color:var(--muted);line-height:1.45}
 </style>
 </head>
 <body>
 <header>
-  <h1>FM27 <span>Taktik</span><br>Generator</h1>
+  <h1>FM27-Mobile <span>Taktik</span><br>Generator</h1>
   <p class="intro" id="intro"></p>
   <div class="langbar" id="langbar"></div>
 </header>
 
 <h2 id="h-form"></h2>
 <div class="chips" id="formations"></div>
+<div class="variants" id="variants"></div>
 <div class="formnote" id="formnote"></div>
 
 <h2 id="h-tier"></h2>
@@ -197,7 +201,9 @@ const FORM_STYLE = {
   '4-1-4-1': {de:{title:'Defensiv mit Sechser', text:'Ein Sechser schützt die Abwehr, vier Mittelfeldspieler halten die Linie. Die Balance hängt an diesem einen Spieler.'}, en:{title:'Defensive with a holding midfielder', text:'One holding midfielder protects the defence, four midfielders hold the line. The balance depends on this one player.'}},
   '3-4-2-1': {de:{title:'Offensiv mit zwei Zehnern', text:'Zwei Zehner hinter einem Stürmer, die Außenbahnen rücken hoch vor. In Tests stark, braucht aber Kondition auf den Flügeln.'}, en:{title:'Attacking with two No.10s', text:'Two No.10s behind a striker, the wide players push high. Strong in tests, but the wings need stamina.'}},
   '5-3-2':   {de:{title:'Kompakt und tief', text:'Fünf Verteidiger, sehr schwer zu knacken. Ideal, um tief zu stehen, den Gegner zu bremsen und über Konter zu gewinnen.'}, en:{title:'Compact and deep', text:'Five defenders, very hard to break down. Ideal for sitting deep, slowing the opponent and winning on the counter.'}},
-  '4-4-1-1': {de:{title:'Eng im Zentrum', text:'Zehner und Stürmer arbeiten eng zusammen und kontrollieren die Mitte. Gut, wenn du einen kreativen Spieler hinter der Spitze hast.'}, en:{title:'Tight in the centre', text:'The No.10 and striker work closely together and control the middle. Good if you have a creative player behind the striker.'}}
+  '4-4-1-1': {de:{title:'Eng im Zentrum', text:'Zehner und Stürmer arbeiten eng zusammen und kontrollieren die Mitte. Gut, wenn du einen kreativen Spieler hinter der Spitze hast.'}, en:{title:'Tight in the centre', text:'The No.10 and striker work closely together and control the middle. Good if you have a creative player behind the striker.'}},
+  '4-2-3-1 ZM': {de:{title:'Zwei Zentrale statt Sechser', text:'Zwei zentrale Mittelfeldspieler statt Sechser: mehr Kreativität und Ballkontrolle, dafür weniger Absicherung gegen Konter.'}, en:{title:'Two central midfielders', text:'Two central midfielders instead of holding midfielders: more creativity and control, but less cover against counters.'}},
+  '4-1-4-1 AM': {de:{title:'Offensive Außen und Zehner', text:'Die vier Mittelfeldspieler spielen offensiv: Außen auf AML/AMR, zwei offensive Zentrale dahinter. Mehr Druck im Angriff, weniger Absicherung.'}, en:{title:'Attacking wide and central midfielders', text:'The four midfielders play attacking: wide players on AML/AMR, two attacking central midfielders behind. More attacking pressure, less cover.'}}
 };
 
 
@@ -209,7 +215,9 @@ const FORMATIONS = {
   '4-1-4-1': [['GK'],['DL','DC','DC','DR'],['DM'],['ML','MC','MC','MR'],['ST']],
   '3-4-2-1': [['GK'],['DC','DC','DC'],['WBL','MC','MC','WBR'],['AMC','AMC'],['ST']],
   '5-3-2':   [['GK'],['WBL','DC','DC','DC','WBR'],['MC','MC','MC'],['ST','ST']],
-  '4-4-1-1': [['GK'],['DL','DC','DC','DR'],['ML','MC','MC','MR'],['AMC'],['ST']]
+  '4-4-1-1': [['GK'],['DL','DC','DC','DR'],['ML','MC','MC','MR'],['AMC'],['ST']],
+  '4-2-3-1 ZM': [['GK'],['DL','DC','DC','DR'],['MC','MC'],['AML','AMC','AMR'],['ST']],
+  '4-1-4-1 AM': [['GK'],['DL','DC','DC','DR'],['DM'],['AML','AMC','AMC','AMR'],['ST']]
 };
 
 
@@ -286,6 +294,20 @@ const REC_ROWS = {
     ['Ausgewogen','Ausgewogen','Normal','Kreativ','Ausgewogen','Eigene Hälfte','Normal','Ja','Nein','Früher Flanken','Geduldig spielen','Ausdribbeln','Variabel','Zentral','Variabel'],
     ['Kontrolle','Ausgewogen','Normal','Kreativ','Hoch','Überall','Normal','Ja','Nein','Früher Flanken','Geduldig spielen','Ausdribbeln','Kurz','Zentral','Kurz'],
     ['Offensiv','Ausgewogen','Schnell','Kreativ','Hoch','Überall','Engagiert','Ja','Nein','Hinterherlaufen','Geduldig spielen','Ausdribbeln','Kurz','Zentral','Kurz']
+  ],
+  '4-2-3-1 ZM': [
+    ['Defensiv','Eng','Normal','Disziplinierter','Tief','Zurückhaltend','Normal','Ja','Ja','Hinterherlaufen','Schuss bei freier Bahn','Steilpässe','Vertikal','Zentral','Lang'],
+    ['Defensiv','Eng','Normal','Ausgewogen','Ausgewogen','Zurückhaltend','Normal','Ja','Nein','Hinterherlaufen','Schuss bei freier Bahn','Steilpässe','Vertikal','Zentral','Variabel'],
+    ['Ausgewogen','Eng','Normal','Kreativ','Ausgewogen','Eigene Hälfte','Normal','Ja','Nein','Früher Flanken','Geduldig spielen','Ausdribbeln','Kurz','Zentral','Variabel'],
+    ['Kontrolle','Eng','Normal','Kreativ','Hoch','Überall','Engagiert','Ja','Nein','Früher Flanken','Geduldig spielen','Steilpässe','Kurz','Zentral','Kurz'],
+    ['Offensiv','Ausgewogen','Schnell','Kreativ','Hoch','Überall','Engagiert','Ja','Nein','Hinterherlaufen','Geduldig spielen','Ausdribbeln','Kurz','Zentral','Kurz']
+  ],
+  '4-1-4-1 AM': [
+    ['Kontern','Eng','Schnell','Disziplinierter','Tief','Zurückhaltend','Normal','Ja','Ja','Hinterherlaufen','Schuss bei freier Bahn','Steilpässe','Vertikal','Zentral','Lang'],
+    ['Defensiv','Eng','Normal','Disziplinierter','Ausgewogen','Zurückhaltend','Normal','Ja','Ja','Hinterherlaufen','Schuss bei freier Bahn','Steilpässe','Vertikal','Zentral','Variabel'],
+    ['Ausgewogen','Breit','Normal','Ausgewogen','Ausgewogen','Eigene Hälfte','Normal','Ja','Nein','Früher Flanken','Geduldig spielen','Ausdribbeln','Variabel','Beide Flügel','Variabel'],
+    ['Kontrolle','Breit','Normal','Kreativ','Hoch','Überall','Engagiert','Ja','Nein','Früher Flanken','Geduldig spielen','Ausdribbeln','Kurz','Beide Flügel','Kurz'],
+    ['Offensiv','Breit','Schnell','Kreativ','Hoch','Überall','Engagiert','Ja','Nein','Hinterherlaufen','Geduldig spielen','Ausdribbeln','Kurz','Beide Flügel','Kurz']
   ]
 };
 const REC = {};
@@ -353,8 +375,27 @@ const ROLE_TABLE = {
     oben: ['Mitspielender Torwart', 'Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Flügelverteidiger', 'Äußerer Mittelfeldspieler', 'Box-to-Box-MIT', 'Box-to-Box-MIT', 'Äußerer Mittelfeldspieler', 'Trequartista', 'Hängende Spitze'],
     top: ['Mitspielender Torwart', 'Inverser Außenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Außenverteidiger', 'Inverser Flügelspieler', 'Vorgeschobener SM', 'Vorgeschobener SM', 'Inverser Flügelspieler', 'Schattenstürmer', 'Pressender Stürmer']
   },
+  '4-2-3-1 ZM': {
+    abstieg: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Ballerobernder MIT', 'Ballerobernder MIT', 'Flügelspieler', 'Offensiver Mittelfeldspieler', 'Flügelspieler', 'Zielspieler'],
+    unten: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Zentraler MIT', 'Zentraler MIT', 'Flügelspieler', 'Offensiver Mittelfeldspieler', 'Flügelspieler', 'Knipser'],
+    mittel: ['Torwart', 'Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Außenverteidiger', 'Zentraler MIT', 'Zentraler MIT', 'Inverser Flügelspieler', 'Offensiver Mittelfeldspieler', 'Inverser Flügelspieler', 'Kompletter Stürmer'],
+    oben: ['Mitspielender Torwart', 'Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Flügelverteidiger', 'Box-to-Box-MIT', 'Box-to-Box-MIT', 'Inverser Flügelspieler', 'Trequartista', 'Inverser Flügelspieler', 'Hängende Spitze'],
+    top: ['Mitspielender Torwart', 'Inverser Außenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Außenverteidiger', 'Vorgeschobener SM', 'Vorgeschobener SM', 'Inverser Außenstürmer', 'Schattenstürmer', 'Inverser Außenstürmer', 'Pressender Stürmer']
+  },
+  '4-1-4-1 AM': {
+    abstieg: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Defensiver Mittelfeldspieler', 'Flügelspieler', 'Offensiver Mittelfeldspieler', 'Offensiver Mittelfeldspieler', 'Flügelspieler', 'Zielspieler'],
+    unten: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Defensiver Mittelfeldspieler', 'Flügelspieler', 'Offensiver Mittelfeldspieler', 'Offensiver Mittelfeldspieler', 'Flügelspieler', 'Knipser'],
+    mittel: ['Torwart', 'Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Außenverteidiger', 'Box-to-Box-MIT', 'Inverser Flügelspieler', 'Offensiver Mittelfeldspieler', 'Offensiver Mittelfeldspieler', 'Inverser Flügelspieler', 'Kompletter Stürmer'],
+    oben: ['Mitspielender Torwart', 'Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Flügelverteidiger', 'Vertikaler Spielmacher', 'Inverser Flügelspieler', 'Trequartista', 'Trequartista', 'Inverser Flügelspieler', 'Hängende Spitze'],
+    top: ['Mitspielender Torwart', 'Inverser Außenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Außenverteidiger', 'Vertikaler Spielmacher', 'Inverser Außenstürmer', 'Schattenstürmer', 'Schattenstürmer', 'Inverser Außenstürmer', 'Pressender Stürmer']
+  },
 };
 
+// Varianten einer Formation: [Schlüssel, Beschriftung]
+const VARIANTS = {
+  '4-2-3-1': [['4-2-3-1','DM'],['4-2-3-1 ZM','ZM']],
+  '4-1-4-1': [['4-1-4-1','ML · MC · MC · MR'],['4-1-4-1 AM','AML · AMC · AMC · AMR']]
+};
 let lang = 'de';
 const state = {f:'4-4-2', t:'mittel', sel:null, ov:{}};
 
@@ -427,8 +468,10 @@ function render(){
 
   document.getElementById('langbar').innerHTML = ['de','en'].map(l =>
     `<button data-lang="${l}" aria-pressed="${l === lang}">${l === 'de' ? 'Deutsch' : 'English'}</button>`).join('');
-  document.getElementById('formations').innerHTML = Object.keys(FORMATIONS).map(k =>
-    `<button class="chip" data-f="${k}" aria-pressed="${k === f}">${k}</button>`).join('');
+  document.getElementById('formations').innerHTML = Object.keys(FORMATIONS).filter(k => !k.includes(' ')).map(k =>
+    `<button class="chip" data-f="${k}" aria-pressed="${k === f.split(' ')[0]}">${k}</button>`).join('');
+  const vs = VARIANTS[f.split(' ')[0]];
+  document.getElementById('variants').innerHTML = vs ? vs.map(([k, l]) => `<button data-vf="${k}" aria-pressed="${k === f}">${l}</button>`).join('') : '';
   document.getElementById('tiers').innerHTML = Object.keys(TIERS).map(k =>
     `<button data-t="${k}" aria-pressed="${k === t}">${TIERS[k][lang].label}<small>${TIERS[k][lang].sub}</small></button>`).join('');
 
@@ -467,6 +510,10 @@ function init(){
   });
   panel.addEventListener('click', e => {
     if (e.target.id === 'reset' && state.sel !== null) { delete state.ov[state.sel]; render(); }
+  });
+  document.getElementById('variants').addEventListener('click', e => {
+    const b = e.target.closest('[data-vf]');
+    if (b) { state.f = b.dataset.vf; state.ov = {}; state.sel = null; render(); }
   });
   render();
 }
