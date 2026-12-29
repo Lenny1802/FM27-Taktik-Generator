@@ -74,6 +74,41 @@ ul{padding:0;margin:0;list-style:none}
 .variants{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .variants button{font:600 14px 'IBM Plex Sans',sans-serif;padding:8px 14px;min-height:40px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
 .variants button[aria-pressed="true"]{background:var(--chalk);color:#fff;border-color:var(--chalk)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions .langbar{margin:0;justify-content:flex-start;align-items:center}
+.actions .langbar button{font:600 14px 'IBM Plex Sans',sans-serif;padding:8px 14px;min-height:40px;border-radius:999px}
+.abtn{font:600 14px 'IBM Plex Sans',sans-serif;padding:8px 14px;min-height:40px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;cursor:pointer}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.overlay[hidden]{display:none}
+.dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:18px}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.dhead h3{font:800 26px/1 'Barlow Condensed',sans-serif;margin:0;color:var(--chalk)}
+.xbtn{border:1px solid var(--line);background:transparent;color:var(--ink);width:40px;height:40px;min-width:40px;border-radius:50%;cursor:pointer;font-size:18px}
+.entry{padding:12px 0;border-bottom:1px solid var(--line)}
+.entry:last-child{border-bottom:0}
+.entry b{font:700 17px 'Barlow Condensed',sans-serif}
+.entry ul{margin:4px 0 0;padding:0;list-style:none}
+.entry li{padding:2px 0 2px 16px;position:relative;font-size:15px}
+.entry li::before{content:"–";position:absolute;left:0;color:var(--chalk)}
+.dialog textarea{width:100%;min-height:130px;font:400 16px 'IBM Plex Sans',sans-serif;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);resize:vertical;margin-top:8px}
+.dialog p{font-size:15px;margin:8px 0}
+.dialog .note{font-size:13px;color:var(--muted)}
+.dialog .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.dialog .primary{font:600 15px 'IBM Plex Sans',sans-serif;padding:10px 16px;min-height:44px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:8px;cursor:pointer}
+.dialog .ghost2{font:600 14px 'IBM Plex Sans',sans-serif;padding:10px 14px;min-height:44px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;cursor:pointer}
+.actions{gap:10px}
+.actions .langbar{gap:6px}
+.actions .langbar button{font-size:22px;line-height:1;padding:0 10px;min-width:48px;min-height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.actions .langbar button[aria-pressed="true"]{border-color:var(--chalk);box-shadow:0 2px 0 var(--chalk),inset 0 0 0 1px var(--chalk)}
+.abtn{display:inline-flex;align-items:center;gap:8px;font:700 15px 'IBM Plex Sans',sans-serif;padding:0 16px 0 8px;min-height:42px;border-radius:12px;cursor:pointer;letter-spacing:.01em}
+.abtn .ic{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;font-size:14px;line-height:1}
+.abtn.news{background:var(--chalk);color:#fff;border:1.5px solid var(--chalk);box-shadow:0 3px 0 #7d2a1d}
+.abtn.news .ic{background:rgba(255,255,255,.22)}
+.abtn.news:active{transform:translateY(2px);box-shadow:0 1px 0 #7d2a1d}
+.abtn.support{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.abtn.support .ic{background:var(--ink);color:var(--paper)}
+.abtn.support:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.abtn:focus-visible,.actions .langbar button:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
 footer{margin-top:28px;font-size:13px;color:var(--muted);line-height:1.45}
 </style>
 </head>
@@ -81,7 +116,7 @@ footer{margin-top:28px;font-size:13px;color:var(--muted);line-height:1.45}
 <header>
   <h1>FM27-Mobile <span>Taktik</span><br>Generator</h1>
   <p class="intro" id="intro"></p>
-  <div class="langbar" id="langbar"></div>
+  <div class="actions"><div class="langbar" id="langbar"></div><button class="abtn news" id="btn-news" type="button"></button><button class="abtn support" id="btn-support" type="button"></button></div>
 </header>
 
 <h2 id="h-form"></h2>
@@ -106,6 +141,25 @@ footer{margin-top:28px;font-size:13px;color:var(--muted);line-height:1.45}
 <div class="card"><ul class="tips" id="tips"></ul></div>
 
 <footer id="footer"></footer>
+
+<div class="overlay" id="ov-news" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="news-title">
+    <div class="dhead"><h3 id="news-title"></h3><button class="xbtn" type="button" data-close aria-label="Schließen">✕</button></div>
+    <div id="news-body"></div>
+  </div>
+</div>
+<div class="overlay" id="ov-support" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="support-title">
+    <div class="dhead"><h3 id="support-title"></h3><button class="xbtn" type="button" data-close aria-label="Schließen">✕</button></div>
+    <p id="support-info"></p>
+    <p class="note" id="support-note"></p>
+    <textarea id="msg" maxlength="600"></textarea>
+    <div class="row2">
+      <button class="primary" id="send" type="button"></button>
+    </div>
+  </div>
+</div>
+
 
 <script>
 
@@ -391,6 +445,21 @@ const ROLE_TABLE = {
   },
 };
 
+// Was ist neu? Neueste Einträge zuerst. Bei jeder Änderung wird hier ein Eintrag ergänzt.
+const CHANGELOG = [
+  {date:'29.12.2026',
+   de:['Neu: Sprachauswahl mit Flaggen 🇩🇪 und 🇬🇧','Neues Design für die Buttons „Was ist neu?“ und „Support“','Neu: Button „Was ist neu?“ mit Änderungsverlauf','Neu: Support-Button für eine anonyme Nachricht','Neu: Variante 4-2-3-1 DM oder ZM mit angepassten Rollen und Anweisungen','Neu: Variante 4-1-4-1 ML·MC·MC·MR oder AML·AMC·AMC·AMR mit angepassten Rollen und Anweisungen','Titel geändert in „FM27-Mobile Taktik Generator“'],
+   en:['New: language switch with flags 🇩🇪 and 🇬🇧','New design for the “What’s new?” and “Support” buttons','New: “What’s new?” button with change history','New: support button for an anonymous message','New: 4-2-3-1 variant DM or ZM with adjusted roles and instructions','New: 4-1-4-1 variant ML·MC·MC·MR or AML·AMC·AMC·AMR with adjusted roles and instructions','Title changed to “FM27-Mobile Taktik Generator”']},
+  {date:'28.12.2026',
+   de:['Rollen pro Position auf die Liste aus FM27 Mobile umgestellt','Rollen und Anweisungen pro Formation und Teamsituation angepasst','Teamsituationen um Oberes und Unteres Mittelfeld erweitert','Option „Nichts“ bei Letztes Drittel entfernt','Sprachumschalter Deutsch und English ergänzt'],
+   en:['Roles per position switched to the FM27 Mobile list','Roles and instructions adjusted per formation and team situation','Team situations extended with Upper and Lower Midtable','Option “Nothing” removed from Final Third','Language switch German and English added']},
+  {date:'27.12.2026',
+   de:['Erste Version: Formation und Teamsituation wählen','Taktik mit Aufstellung, Einstellungen, Rollen und Team-Anweisungen'],
+   en:['First version: choose formation and team situation','Tactic with lineup, settings, roles and team instructions']}
+];
+
+const SUPPORT_SMS = '+491782023919';
+
 // Varianten einer Formation: [Schlüssel, Beschriftung]
 const VARIANTS = {
   '4-2-3-1': [['4-2-3-1','DM'],['4-2-3-1 ZM','ZM']],
@@ -465,9 +534,24 @@ function render(){
   document.getElementById('h-settings').textContent = U.h_settings;
   document.getElementById('h-tips').textContent = U.h_tips;
   document.getElementById('footer').textContent = U.footer;
+  const de = lang === 'de';
+  document.getElementById('btn-news').innerHTML = `<span class="ic">✦</span>${de ? 'Was ist neu?' : 'What’s new?'}`;
+  document.getElementById('btn-support').innerHTML = `<span class="ic">💬</span>Support`;
+  document.getElementById('news-title').textContent = de ? 'Was ist neu?' : 'What’s new?';
+  document.getElementById('news-body').innerHTML = CHANGELOG.map(e =>
+    `<div class="entry"><b>${e.date}</b><ul>${e[lang].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+  document.getElementById('support-title').textContent = 'Support';
+  document.getElementById('support-info').textContent = de
+    ? 'Schreib uns eine Nachricht. Sie wird über deine Telefon-App als SMS an den Support gesendet.'
+    : 'Write us a message. It is sent as an SMS from your phone app to our support.';
+  document.getElementById('support-note').textContent = de
+    ? 'Hinweis: Diese Seite fügt keine Daten hinzu. Der Empfänger sieht jedoch die Nummer deines Telefons, also ist die Nachricht nicht vollständig anonym.'
+    : 'Note: this page adds no data. The recipient will still see your phone number, so the message is not fully anonymous.';
+  document.getElementById('msg').placeholder = de ? 'Deine Nachricht …' : 'Your message …';
+  document.getElementById('send').textContent = de ? 'Per SMS senden' : 'Send via SMS';
 
   document.getElementById('langbar').innerHTML = ['de','en'].map(l =>
-    `<button data-lang="${l}" aria-pressed="${l === lang}">${l === 'de' ? 'Deutsch' : 'English'}</button>`).join('');
+    `<button data-lang="${l}" aria-pressed="${l === lang}" aria-label="${l === 'de' ? 'Deutsch' : 'English'}">${l === 'de' ? '🇩🇪' : '🇬🇧'}</button>`).join('');
   document.getElementById('formations').innerHTML = Object.keys(FORMATIONS).filter(k => !k.includes(' ')).map(k =>
     `<button class="chip" data-f="${k}" aria-pressed="${k === f.split(' ')[0]}">${k}</button>`).join('');
   const vs = VARIANTS[f.split(' ')[0]];
@@ -515,8 +599,22 @@ function init(){
     const b = e.target.closest('[data-vf]');
     if (b) { state.f = b.dataset.vf; state.ov = {}; state.sel = null; render(); }
   });
+  document.getElementById('btn-news').addEventListener('click', () => { document.getElementById('ov-news').hidden = false; });
+  document.getElementById('btn-support').addEventListener('click', () => { document.getElementById('ov-support').hidden = false; });
+  document.addEventListener('click', e => {
+    if (e.target.hasAttribute && e.target.hasAttribute('data-close')) closeModals();
+    if (e.target.classList && e.target.classList.contains('overlay')) closeModals();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+  document.getElementById('send').addEventListener('click', () => {
+    const msg = document.getElementById('msg').value.trim();
+    if (!msg) { document.getElementById('msg').focus(); return; }
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    window.location.href = 'sms:' + SUPPORT_SMS + (ios ? '&' : '?') + 'body=' + encodeURIComponent(msg);
+  });
   render();
 }
+function closeModals(){ document.querySelectorAll('.overlay').forEach(o => o.hidden = true); }
 init();
 
 </script>
