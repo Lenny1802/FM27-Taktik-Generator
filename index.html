@@ -116,7 +116,7 @@ footer{margin-top:28px;font-size:13px;color:var(--muted);line-height:1.45}
 <header>
   <h1>FM27-Mobile <span>Taktik</span><br>Generator</h1>
   <p class="intro" id="intro"></p>
-  <div class="actions"><div class="langbar" id="langbar"></div><button class="abtn news" id="btn-news" type="button"></button><button class="abtn support" id="btn-support" type="button"></button></div>
+  <div class="actions"><div class="langbar" id="langbar"></div><button class="abtn news" id="btn-news" type="button"></button></div>
 </header>
 
 <h2 id="h-form"></h2>
@@ -148,19 +148,6 @@ footer{margin-top:28px;font-size:13px;color:var(--muted);line-height:1.45}
     <div id="news-body"></div>
   </div>
 </div>
-<div class="overlay" id="ov-support" hidden>
-  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="support-title">
-    <div class="dhead"><h3 id="support-title"></h3><button class="xbtn" type="button" data-close aria-label="Schließen">✕</button></div>
-    <p id="support-info"></p>
-    <p class="note" id="support-note"></p>
-    <textarea id="msg" maxlength="600"></textarea>
-    <div class="row2">
-      <button class="primary" id="send" type="button"></button>
-    </div>
-  </div>
-</div>
-
-
 <script>
 
 const UI = {
@@ -280,7 +267,8 @@ const KIND = {GK:'GK',DC:'DC',DL:'WB',DR:'WB',WBL:'WB',WBR:'WB',DM:'DM',MC:'MC',
 const SLOTS = {
   GK:{ip:['Torwart','Mitspielender Torwart']},
   DC:{ip:['Innenverteidiger','Ballspielender Innenverteidiger','Kompromissloser Innenverteidiger','Ausputzer','Libero']},
-  WB:{ip:['Außenverteidiger','Defensiver Außenverteidiger','Inverser Außenverteidiger','Flügelverteidiger']},
+  FB:{ip:['Außenverteidiger','Defensiver Außenverteidiger','Inverser Außenverteidiger','Flügelverteidiger','Inverser Flügelverteidiger']},
+  WB:{ip:['Außenverteidiger','Flügelverteidiger']},
   DM:{ip:['Defensiver Mittelfeldspieler','Zurückgeschobener SM','Abräumer','Ballerobernder MIT','Vertikaler Spielmacher','Box-to-Box-MIT']},
   MC:{ip:['Zentraler MIT','Zurückgeschobener SM','Abräumer','Ballerobernder MIT','Box-to-Box-MIT','Vorgeschobener SM','Vertikaler Spielmacher']},
   MW:{ip:['Äußerer Mittelfeldspieler','Flügelspieler','Defensiver Flügelspieler','Inverser Flügelspieler']},
@@ -378,21 +366,21 @@ const ROLE_TABLE = {
     unten: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Defensiver Flügelspieler', 'Zentraler MIT', 'Zentraler MIT', 'Defensiver Flügelspieler', 'Knipser', 'Knipser'],
     mittel: ['Torwart', 'Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Außenverteidiger', 'Flügelspieler', 'Zentraler MIT', 'Zentraler MIT', 'Flügelspieler', 'Kompletter Stürmer', 'Kompletter Stürmer'],
     oben: ['Mitspielender Torwart', 'Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Flügelverteidiger', 'Äußerer Mittelfeldspieler', 'Box-to-Box-MIT', 'Box-to-Box-MIT', 'Äußerer Mittelfeldspieler', 'Hängende Spitze', 'Hängende Spitze'],
-    top: ['Mitspielender Torwart', 'Inverser Außenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Außenverteidiger', 'Inverser Flügelspieler', 'Vorgeschobener SM', 'Vorgeschobener SM', 'Inverser Flügelspieler', 'Pressender Stürmer', 'Pressender Stürmer']
+    top: ['Mitspielender Torwart', 'Inverser Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Flügelverteidiger', 'Inverser Flügelspieler', 'Vorgeschobener SM', 'Vorgeschobener SM', 'Inverser Flügelspieler', 'Pressender Stürmer', 'Pressender Stürmer']
   },
   '4-3-3': {
     abstieg: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Ballerobernder MIT', 'Defensiver Mittelfeldspieler', 'Ballerobernder MIT', 'Flügelspieler', 'Zielspieler', 'Flügelspieler'],
     unten: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Zentraler MIT', 'Defensiver Mittelfeldspieler', 'Zentraler MIT', 'Flügelspieler', 'Knipser', 'Flügelspieler'],
     mittel: ['Torwart', 'Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Außenverteidiger', 'Zentraler MIT', 'Box-to-Box-MIT', 'Zentraler MIT', 'Inverser Flügelspieler', 'Kompletter Stürmer', 'Inverser Flügelspieler'],
     oben: ['Mitspielender Torwart', 'Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Flügelverteidiger', 'Box-to-Box-MIT', 'Vertikaler Spielmacher', 'Box-to-Box-MIT', 'Inverser Flügelspieler', 'Hängende Spitze', 'Inverser Flügelspieler'],
-    top: ['Mitspielender Torwart', 'Inverser Außenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Außenverteidiger', 'Vorgeschobener SM', 'Vertikaler Spielmacher', 'Vorgeschobener SM', 'Inverser Außenstürmer', 'Pressender Stürmer', 'Inverser Außenstürmer']
+    top: ['Mitspielender Torwart', 'Inverser Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Flügelverteidiger', 'Vorgeschobener SM', 'Vertikaler Spielmacher', 'Vorgeschobener SM', 'Inverser Außenstürmer', 'Pressender Stürmer', 'Inverser Außenstürmer']
   },
   '4-2-3-1': {
     abstieg: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Defensiver Mittelfeldspieler', 'Defensiver Mittelfeldspieler', 'Flügelspieler', 'Offensiver Mittelfeldspieler', 'Flügelspieler', 'Zielspieler'],
     unten: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Defensiver Mittelfeldspieler', 'Defensiver Mittelfeldspieler', 'Flügelspieler', 'Offensiver Mittelfeldspieler', 'Flügelspieler', 'Knipser'],
     mittel: ['Torwart', 'Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Außenverteidiger', 'Box-to-Box-MIT', 'Box-to-Box-MIT', 'Inverser Flügelspieler', 'Offensiver Mittelfeldspieler', 'Inverser Flügelspieler', 'Kompletter Stürmer'],
     oben: ['Mitspielender Torwart', 'Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Flügelverteidiger', 'Vertikaler Spielmacher', 'Vertikaler Spielmacher', 'Inverser Flügelspieler', 'Trequartista', 'Inverser Flügelspieler', 'Hängende Spitze'],
-    top: ['Mitspielender Torwart', 'Inverser Außenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Außenverteidiger', 'Vertikaler Spielmacher', 'Vertikaler Spielmacher', 'Inverser Außenstürmer', 'Schattenstürmer', 'Inverser Außenstürmer', 'Pressender Stürmer']
+    top: ['Mitspielender Torwart', 'Inverser Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Flügelverteidiger', 'Vertikaler Spielmacher', 'Vertikaler Spielmacher', 'Inverser Außenstürmer', 'Schattenstürmer', 'Inverser Außenstürmer', 'Pressender Stürmer']
   },
   '3-5-2': {
     abstieg: ['Torwart', 'Innenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Äußerer Mittelfeldspieler', 'Ballerobernder MIT', 'Defensiver Mittelfeldspieler', 'Ballerobernder MIT', 'Äußerer Mittelfeldspieler', 'Zielspieler', 'Zielspieler'],
@@ -406,50 +394,50 @@ const ROLE_TABLE = {
     unten: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Defensiver Mittelfeldspieler', 'Defensiver Flügelspieler', 'Zentraler MIT', 'Zentraler MIT', 'Defensiver Flügelspieler', 'Knipser'],
     mittel: ['Torwart', 'Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Außenverteidiger', 'Box-to-Box-MIT', 'Flügelspieler', 'Zentraler MIT', 'Zentraler MIT', 'Flügelspieler', 'Kompletter Stürmer'],
     oben: ['Mitspielender Torwart', 'Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Flügelverteidiger', 'Vertikaler Spielmacher', 'Äußerer Mittelfeldspieler', 'Box-to-Box-MIT', 'Box-to-Box-MIT', 'Äußerer Mittelfeldspieler', 'Hängende Spitze'],
-    top: ['Mitspielender Torwart', 'Inverser Außenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Außenverteidiger', 'Vertikaler Spielmacher', 'Inverser Flügelspieler', 'Vorgeschobener SM', 'Vorgeschobener SM', 'Inverser Flügelspieler', 'Pressender Stürmer']
+    top: ['Mitspielender Torwart', 'Inverser Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Flügelverteidiger', 'Vertikaler Spielmacher', 'Inverser Flügelspieler', 'Vorgeschobener SM', 'Vorgeschobener SM', 'Inverser Flügelspieler', 'Pressender Stürmer']
   },
   '3-4-2-1': {
-    abstieg: ['Torwart', 'Innenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Ballerobernder MIT', 'Ballerobernder MIT', 'Defensiver Außenverteidiger', 'Offensiver Mittelfeldspieler', 'Offensiver Mittelfeldspieler', 'Zielspieler'],
-    unten: ['Torwart', 'Innenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Zentraler MIT', 'Zentraler MIT', 'Defensiver Außenverteidiger', 'Offensiver Mittelfeldspieler', 'Offensiver Mittelfeldspieler', 'Knipser'],
+    abstieg: ['Torwart', 'Innenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Flügelverteidiger', 'Ballerobernder MIT', 'Ballerobernder MIT', 'Flügelverteidiger', 'Offensiver Mittelfeldspieler', 'Offensiver Mittelfeldspieler', 'Zielspieler'],
+    unten: ['Torwart', 'Innenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Flügelverteidiger', 'Zentraler MIT', 'Zentraler MIT', 'Flügelverteidiger', 'Offensiver Mittelfeldspieler', 'Offensiver Mittelfeldspieler', 'Knipser'],
     mittel: ['Torwart', 'Innenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Außenverteidiger', 'Zentraler MIT', 'Zentraler MIT', 'Außenverteidiger', 'Offensiver Mittelfeldspieler', 'Offensiver Mittelfeldspieler', 'Kompletter Stürmer'],
     oben: ['Mitspielender Torwart', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Flügelverteidiger', 'Box-to-Box-MIT', 'Box-to-Box-MIT', 'Flügelverteidiger', 'Trequartista', 'Trequartista', 'Hängende Spitze'],
-    top: ['Mitspielender Torwart', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Außenverteidiger', 'Vorgeschobener SM', 'Vorgeschobener SM', 'Inverser Außenverteidiger', 'Schattenstürmer', 'Schattenstürmer', 'Pressender Stürmer']
+    top: ['Mitspielender Torwart', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Flügelverteidiger', 'Vorgeschobener SM', 'Vorgeschobener SM', 'Flügelverteidiger', 'Schattenstürmer', 'Schattenstürmer', 'Pressender Stürmer']
   },
   '5-3-2': {
-    abstieg: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Ballerobernder MIT', 'Ballerobernder MIT', 'Ballerobernder MIT', 'Zielspieler', 'Zielspieler'],
-    unten: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Zentraler MIT', 'Zentraler MIT', 'Zentraler MIT', 'Knipser', 'Knipser'],
+    abstieg: ['Torwart', 'Flügelverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Flügelverteidiger', 'Ballerobernder MIT', 'Ballerobernder MIT', 'Ballerobernder MIT', 'Zielspieler', 'Zielspieler'],
+    unten: ['Torwart', 'Flügelverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Flügelverteidiger', 'Zentraler MIT', 'Zentraler MIT', 'Zentraler MIT', 'Knipser', 'Knipser'],
     mittel: ['Torwart', 'Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Außenverteidiger', 'Zentraler MIT', 'Zentraler MIT', 'Zentraler MIT', 'Kompletter Stürmer', 'Kompletter Stürmer'],
     oben: ['Mitspielender Torwart', 'Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Flügelverteidiger', 'Box-to-Box-MIT', 'Box-to-Box-MIT', 'Box-to-Box-MIT', 'Hängende Spitze', 'Hängende Spitze'],
-    top: ['Mitspielender Torwart', 'Inverser Außenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Außenverteidiger', 'Vorgeschobener SM', 'Vorgeschobener SM', 'Vorgeschobener SM', 'Pressender Stürmer', 'Pressender Stürmer']
+    top: ['Mitspielender Torwart', 'Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Flügelverteidiger', 'Vorgeschobener SM', 'Vorgeschobener SM', 'Vorgeschobener SM', 'Pressender Stürmer', 'Pressender Stürmer']
   },
   '4-4-1-1': {
     abstieg: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Äußerer Mittelfeldspieler', 'Ballerobernder MIT', 'Ballerobernder MIT', 'Äußerer Mittelfeldspieler', 'Offensiver Mittelfeldspieler', 'Zielspieler'],
     unten: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Defensiver Flügelspieler', 'Zentraler MIT', 'Zentraler MIT', 'Defensiver Flügelspieler', 'Offensiver Mittelfeldspieler', 'Knipser'],
     mittel: ['Torwart', 'Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Außenverteidiger', 'Flügelspieler', 'Zentraler MIT', 'Zentraler MIT', 'Flügelspieler', 'Offensiver Mittelfeldspieler', 'Kompletter Stürmer'],
     oben: ['Mitspielender Torwart', 'Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Flügelverteidiger', 'Äußerer Mittelfeldspieler', 'Box-to-Box-MIT', 'Box-to-Box-MIT', 'Äußerer Mittelfeldspieler', 'Trequartista', 'Hängende Spitze'],
-    top: ['Mitspielender Torwart', 'Inverser Außenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Außenverteidiger', 'Inverser Flügelspieler', 'Vorgeschobener SM', 'Vorgeschobener SM', 'Inverser Flügelspieler', 'Schattenstürmer', 'Pressender Stürmer']
+    top: ['Mitspielender Torwart', 'Inverser Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Flügelverteidiger', 'Inverser Flügelspieler', 'Vorgeschobener SM', 'Vorgeschobener SM', 'Inverser Flügelspieler', 'Schattenstürmer', 'Pressender Stürmer']
   },
   '4-2-3-1 ZM': {
     abstieg: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Ballerobernder MIT', 'Ballerobernder MIT', 'Flügelspieler', 'Offensiver Mittelfeldspieler', 'Flügelspieler', 'Zielspieler'],
     unten: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Zentraler MIT', 'Zentraler MIT', 'Flügelspieler', 'Offensiver Mittelfeldspieler', 'Flügelspieler', 'Knipser'],
     mittel: ['Torwart', 'Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Außenverteidiger', 'Zentraler MIT', 'Zentraler MIT', 'Inverser Flügelspieler', 'Offensiver Mittelfeldspieler', 'Inverser Flügelspieler', 'Kompletter Stürmer'],
     oben: ['Mitspielender Torwart', 'Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Flügelverteidiger', 'Box-to-Box-MIT', 'Box-to-Box-MIT', 'Inverser Flügelspieler', 'Trequartista', 'Inverser Flügelspieler', 'Hängende Spitze'],
-    top: ['Mitspielender Torwart', 'Inverser Außenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Außenverteidiger', 'Vorgeschobener SM', 'Vorgeschobener SM', 'Inverser Außenstürmer', 'Schattenstürmer', 'Inverser Außenstürmer', 'Pressender Stürmer']
+    top: ['Mitspielender Torwart', 'Inverser Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Flügelverteidiger', 'Vorgeschobener SM', 'Vorgeschobener SM', 'Inverser Außenstürmer', 'Schattenstürmer', 'Inverser Außenstürmer', 'Pressender Stürmer']
   },
   '4-1-4-1 AM': {
     abstieg: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Defensiver Mittelfeldspieler', 'Flügelspieler', 'Offensiver Mittelfeldspieler', 'Offensiver Mittelfeldspieler', 'Flügelspieler', 'Zielspieler'],
     unten: ['Torwart', 'Defensiver Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Defensiver Außenverteidiger', 'Defensiver Mittelfeldspieler', 'Flügelspieler', 'Offensiver Mittelfeldspieler', 'Offensiver Mittelfeldspieler', 'Flügelspieler', 'Knipser'],
     mittel: ['Torwart', 'Außenverteidiger', 'Innenverteidiger', 'Innenverteidiger', 'Außenverteidiger', 'Box-to-Box-MIT', 'Inverser Flügelspieler', 'Offensiver Mittelfeldspieler', 'Offensiver Mittelfeldspieler', 'Inverser Flügelspieler', 'Kompletter Stürmer'],
     oben: ['Mitspielender Torwart', 'Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Flügelverteidiger', 'Vertikaler Spielmacher', 'Inverser Flügelspieler', 'Trequartista', 'Trequartista', 'Inverser Flügelspieler', 'Hängende Spitze'],
-    top: ['Mitspielender Torwart', 'Inverser Außenverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Außenverteidiger', 'Vertikaler Spielmacher', 'Inverser Außenstürmer', 'Schattenstürmer', 'Schattenstürmer', 'Inverser Außenstürmer', 'Pressender Stürmer']
+    top: ['Mitspielender Torwart', 'Inverser Flügelverteidiger', 'Ballspielender Innenverteidiger', 'Ballspielender Innenverteidiger', 'Inverser Flügelverteidiger', 'Vertikaler Spielmacher', 'Inverser Außenstürmer', 'Schattenstürmer', 'Schattenstürmer', 'Inverser Außenstürmer', 'Pressender Stürmer']
   },
 };
 
 // Was ist neu? Neueste Einträge zuerst. Bei jeder Änderung wird hier ein Eintrag ergänzt.
 const CHANGELOG = [
   {date:'29.12.2026',
-   de:['Neu: Sprachauswahl mit Flaggen 🇩🇪 und 🇬🇧','Neues Design für die Buttons „Was ist neu?“ und „Support“','Neu: Button „Was ist neu?“ mit Änderungsverlauf','Neu: Support-Button für eine anonyme Nachricht','Neu: Variante 4-2-3-1 DM oder ZM mit angepassten Rollen und Anweisungen','Neu: Variante 4-1-4-1 ML·MC·MC·MR oder AML·AMC·AMC·AMR mit angepassten Rollen und Anweisungen','Titel geändert in „FM27-Mobile Taktik Generator“'],
-   en:['New: language switch with flags 🇩🇪 and 🇬🇧','New design for the “What’s new?” and “Support” buttons','New: “What’s new?” button with change history','New: support button for an anonymous message','New: 4-2-3-1 variant DM or ZM with adjusted roles and instructions','New: 4-1-4-1 variant ML·MC·MC·MR or AML·AMC·AMC·AMR with adjusted roles and instructions','Title changed to “FM27-Mobile Taktik Generator”']},
+   de:['Support-Button entfernt','Rollen: Inverser Flügelverteidiger bei DL und DR ergänzt, Defensiver und Inverser Außenverteidiger bei WBL und WBR entfernt','Englische Rollennamen ergänzt','Neu: Sprachauswahl mit Flaggen 🇩🇪 und 🇬🇧','Neues Design für die Buttons „Was ist neu?“ und „Support“','Neu: Button „Was ist neu?“ mit Änderungsverlauf','Neu: Support-Button für eine anonyme Nachricht','Neu: Variante 4-2-3-1 DM oder ZM mit angepassten Rollen und Anweisungen','Neu: Variante 4-1-4-1 ML·MC·MC·MR oder AML·AMC·AMC·AMR mit angepassten Rollen und Anweisungen','Titel geändert in „FM27-Mobile Taktik Generator“'],
+   en:['Support button removed','Roles: Inverted Wing-Back added for DL and DR, Holding and Inverted Full-Back removed for WBL and WBR','English role names added','New: language switch with flags 🇩🇪 and 🇬🇧','New design for the “What’s new?” and “Support” buttons','New: “What’s new?” button with change history','New: support button for an anonymous message','New: 4-2-3-1 variant DM or ZM with adjusted roles and instructions','New: 4-1-4-1 variant ML·MC·MC·MR or AML·AMC·AMC·AMR with adjusted roles and instructions','Title changed to “FM27-Mobile Taktik Generator”']},
   {date:'28.12.2026',
    de:['Rollen pro Position auf die Liste aus FM27 Mobile umgestellt','Rollen und Anweisungen pro Formation und Teamsituation angepasst','Teamsituationen um Oberes und Unteres Mittelfeld erweitert','Option „Nichts“ bei Letztes Drittel entfernt','Sprachumschalter Deutsch und English ergänzt'],
    en:['Roles per position switched to the FM27 Mobile list','Roles and instructions adjusted per formation and team situation','Team situations extended with Upper and Lower Midtable','Option “Nothing” removed from Final Third','Language switch German and English added']},
@@ -458,7 +446,19 @@ const CHANGELOG = [
    en:['First version: choose formation and team situation','Tactic with lineup, settings, roles and team instructions']}
 ];
 
-const SUPPORT_SMS = '+491782023919';
+
+// Englische Rollennamen (Übersetzung der deutschen Spielnamen, bitte mit dem englischen Spiel abgleichen)
+const ROLE_EN = {
+  'Torwart':'Goalkeeper','Mitspielender Torwart':'Sweeper Keeper',
+  'Innenverteidiger':'Centre-Back','Ballspielender Innenverteidiger':'Ball-Playing Centre-Back','Kompromissloser Innenverteidiger':'No-Nonsense Centre-Back','Ausputzer':'Covering Centre-Back','Libero':'Libero',
+  'Außenverteidiger':'Full-Back','Defensiver Außenverteidiger':'Holding Full-Back','Inverser Außenverteidiger':'Inverted Full-Back','Flügelverteidiger':'Wing-Back','Inverser Flügelverteidiger':'Inverted Wing-Back',
+  'Defensiver Mittelfeldspieler':'Defensive Midfielder','Zurückgeschobener SM':'Deep-Lying Playmaker','Abräumer':'Anchor','Ballerobernder MIT':'Ball-Winning Midfielder','Vertikaler Spielmacher':'Vertical Playmaker','Box-to-Box-MIT':'Box-to-Box Midfielder',
+  'Zentraler MIT':'Central Midfielder','Vorgeschobener SM':'Advanced Playmaker',
+  'Äußerer Mittelfeldspieler':'Wide Midfielder','Flügelspieler':'Winger','Defensiver Flügelspieler':'Defensive Winger','Inverser Flügelspieler':'Inverted Winger',
+  'Offensiver Mittelfeldspieler':'Attacking Midfielder','Trequartista':'Trequartista','Schattenstürmer':'Shadow Striker',
+  'Inverser Außenstürmer':'Inside Forward',
+  'Knipser':'Poacher','Zielspieler':'Target Forward','Hängende Spitze':'Deep-Lying Forward','Stoßstürmer':'Advanced Forward','Kompletter Stürmer':'Complete Forward','Pressender Stürmer':'Pressing Forward'
+};
 
 // Varianten einer Formation: [Schlüssel, Beschriftung]
 const VARIANTS = {
@@ -469,7 +469,7 @@ let lang = 'de';
 const state = {f:'4-4-2', t:'mittel', sel:null, ov:{}};
 
 function optLabel(v){ return lang === 'en' ? (OPT_EN[v] || v) : v; }
-function roleLabel(r){ return lang === 'de' ? (ROLE_DE[r] || r) : r; }
+function roleLabel(r){ return lang === 'en' ? (ROLE_EN[r] || r) : r; }
 
 function positions(){
   const lines = FORMATIONS[state.f], L = lines.length, out = [];
@@ -536,19 +536,9 @@ function render(){
   document.getElementById('footer').textContent = U.footer;
   const de = lang === 'de';
   document.getElementById('btn-news').innerHTML = `<span class="ic">✦</span>${de ? 'Was ist neu?' : 'What’s new?'}`;
-  document.getElementById('btn-support').innerHTML = `<span class="ic">💬</span>Support`;
   document.getElementById('news-title').textContent = de ? 'Was ist neu?' : 'What’s new?';
   document.getElementById('news-body').innerHTML = CHANGELOG.map(e =>
     `<div class="entry"><b>${e.date}</b><ul>${e[lang].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
-  document.getElementById('support-title').textContent = 'Support';
-  document.getElementById('support-info').textContent = de
-    ? 'Schreib uns eine Nachricht. Sie wird über deine Telefon-App als SMS an den Support gesendet.'
-    : 'Write us a message. It is sent as an SMS from your phone app to our support.';
-  document.getElementById('support-note').textContent = de
-    ? 'Hinweis: Diese Seite fügt keine Daten hinzu. Der Empfänger sieht jedoch die Nummer deines Telefons, also ist die Nachricht nicht vollständig anonym.'
-    : 'Note: this page adds no data. The recipient will still see your phone number, so the message is not fully anonymous.';
-  document.getElementById('msg').placeholder = de ? 'Deine Nachricht …' : 'Your message …';
-  document.getElementById('send').textContent = de ? 'Per SMS senden' : 'Send via SMS';
 
   document.getElementById('langbar').innerHTML = ['de','en'].map(l =>
     `<button data-lang="${l}" aria-pressed="${l === lang}" aria-label="${l === 'de' ? 'Deutsch' : 'English'}">${l === 'de' ? '🇩🇪' : '🇬🇧'}</button>`).join('');
@@ -600,18 +590,11 @@ function init(){
     if (b) { state.f = b.dataset.vf; state.ov = {}; state.sel = null; render(); }
   });
   document.getElementById('btn-news').addEventListener('click', () => { document.getElementById('ov-news').hidden = false; });
-  document.getElementById('btn-support').addEventListener('click', () => { document.getElementById('ov-support').hidden = false; });
   document.addEventListener('click', e => {
     if (e.target.hasAttribute && e.target.hasAttribute('data-close')) closeModals();
     if (e.target.classList && e.target.classList.contains('overlay')) closeModals();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
-  document.getElementById('send').addEventListener('click', () => {
-    const msg = document.getElementById('msg').value.trim();
-    if (!msg) { document.getElementById('msg').focus(); return; }
-    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
-    window.location.href = 'sms:' + SUPPORT_SMS + (ios ? '&' : '?') + 'body=' + encodeURIComponent(msg);
-  });
   render();
 }
 function closeModals(){ document.querySelectorAll('.overlay').forEach(o => o.hidden = true); }
